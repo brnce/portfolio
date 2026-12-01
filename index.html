@@ -82,19 +82,17 @@ h2 em,h1 em{font-style:italic;font-weight:500}
 .track span::after{content:"✦";font-style:normal;margin:0 28px;font-size:.7em;vertical-align:middle}
 @keyframes slide{to{transform:translateX(-50%)}}
 
-/* ---------- throughline ---------- */
-.path{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;position:relative;counter-reset:step}
-.path::before{content:"";position:absolute;left:8%;right:8%;top:44px;border-top:2px dashed #cfc3ab;z-index:0}
-.step{position:relative;z-index:1;background:var(--paper);border:1px solid var(--line);border-radius:22px;padding:28px 26px 30px;transition:transform .25s,box-shadow .25s}
-.step:hover{transform:translateY(-6px);box-shadow:0 22px 40px rgba(14,24,48,.12)}
-.step .ico{width:64px;height:64px;border-radius:18px;display:grid;place-items:center;margin-bottom:22px;background:var(--c);color:#fff;transform:rotate(-4deg)}
-.step .ico svg{width:30px;height:30px}
-.step .mono{color:var(--muted);display:block;margin-bottom:6px}
-.step h3{font-size:28px;margin-bottom:6px}
-.step .where{font-weight:600;color:var(--c-ink,var(--c));margin:0 0 12px;font-size:15px}
-.step p{margin:0;color:var(--muted)}
-.step.now{background:var(--ink);color:#f4efe4;border-color:var(--ink)}
-.step.now p{color:#c8ccdb}.step.now .mono{color:#9aa1bc}
+/* ---------- roles ---------- */
+.roles{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,440px),1fr));gap:20px}
+.role{background:var(--paper);border:1px solid var(--line);border-radius:22px;padding:28px 28px 30px;position:relative;transition:transform .25s,box-shadow .25s}
+.role:hover{transform:translateY(-6px);box-shadow:0 22px 40px rgba(14,24,48,.12)}
+.role .ico{width:56px;height:56px;border-radius:16px;display:grid;place-items:center;background:var(--c);color:#fff;transform:rotate(-4deg);margin-bottom:18px}
+.role .ico svg{width:28px;height:28px}
+.role .mono{position:absolute;top:28px;right:28px;font-size:22px;font-weight:700;color:var(--c-ink,var(--c));letter-spacing:0}
+.role h3{font-size:26px;line-height:1.15;margin-bottom:10px}
+.aka{margin:0 0 16px;font-size:14.5px;font-weight:600;color:var(--c-ink,var(--c))}
+.why{margin:0;color:var(--muted);padding-top:14px;border-top:1px dashed var(--line)}
+.why b{color:var(--text)}
 .thread{margin:44px auto 0;text-align:center;font:italic 500 clamp(22px,2.8vw,32px)/1.3 var(--serif);max-width:26em;text-wrap:balance}
 .thread mark{background:linear-gradient(transparent 58%,rgba(255,182,39,.55) 58%);color:inherit;padding:0 .1em}
 
@@ -177,7 +175,6 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px}
 @media(max-width:860px){
   .hero-grid{grid-template-columns:1fr}
   .portrait{width:min(340px,80vw);order:-1}
-  .path{grid-template-columns:1fr}.path::before{display:none}
   .skills-head{grid-template-columns:1fr}
 }
 @media(max-width:560px){
@@ -199,7 +196,7 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px}
   <div class="wrap">
     <a class="logo" href="#top"><i aria-hidden="true">B</i>Bernice Esiemot</a>
     <ul>
-      <li><a href="#path">My path</a></li>
+      <li><a href="#fit">Where I fit</a></li>
       <li><a href="#work">Experience</a></li>
       <li><a href="#skills">Skills</a></li>
       <li><a href="#edu">Education</a></li>
@@ -211,9 +208,9 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px}
 <header class="hero" id="top">
   <div class="wrap hero-grid">
     <div>
-      <p class="eyebrow mono">Glasgow · Tech risk · Change · Data protection</p>
+      <p class="eyebrow mono">Glasgow &amp; Edinburgh · Tech risk · Compliance</p>
       <h1><span class="hi">Hi, I'm Bernice.</span> Engineer moving into <em>technology risk</em>.</h1>
-      <p class="lede">After Wiley Edge's graduate programme, I spent <strong>three and a half years at JPMorgan Chase</strong> on the Cassandra Engineering team, delivering security fixes, access controls, upgrades and releases. Now I'm bringing that experience to non-coding roles in <strong>technology risk and controls, change and release management, and data protection</strong>.</p>
+      <p class="lede">After Wiley Edge's graduate programme, I spent <strong>three and a half years at JPMorgan Chase</strong> on the Cassandra Engineering team, delivering security fixes, access controls, upgrades and releases. Now I'm bringing that experience to non-coding analyst roles in <strong>technology risk and controls, information security governance, change and release, and data protection</strong>.</p>
       <div class="cta">
         <a class="btn btn-hot" href="#contact">Let's talk <span aria-hidden="true">→</span></a>
         <a class="btn btn-ghost" href="#work">See my experience</a>
@@ -222,7 +219,7 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px}
     <div class="portrait">
       <svg class="ring" viewBox="0 0 400 400" aria-hidden="true">
         <defs><path id="circ" d="M200,200 m-186,0 a186,186 0 1,1 372,0 a186,186 0 1,1 -372,0"/></defs>
-        <text><textPath href="#circ">Nurse ✦ Engineer ✦ Risk &amp; Controls ✦ Nurse ✦ Engineer ✦ Risk &amp; Controls ✦</textPath></text>
+        <text><textPath href="#circ">Engineer ✦ Risk ✦ Controls ✦ Compliance ✦ Engineer ✦ Risk ✦ Controls ✦ Compliance ✦</textPath></text>
       </svg>
       <div class="photo"><img src="img/profile.jpg" alt="Portrait of Bernice Esiemot smiling"></div>
       <span class="chip c1"><i aria-hidden="true">✓</i>3½ yrs at JPMorgan Chase</span>
@@ -234,40 +231,47 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px}
 
 <div class="marquee" aria-hidden="true">
   <div class="track">
-    <span>Change management</span><span>Access controls</span><span>Release governance</span><span>Security remediation</span><span>Data protection</span><span>Incident investigation</span><span>Governance, risk &amp; compliance</span>
-    <span>Change management</span><span>Access controls</span><span>Release governance</span><span>Security remediation</span><span>Data protection</span><span>Incident investigation</span><span>Governance, risk &amp; compliance</span>
+    <span>Technology risk &amp; controls</span><span>Governance, risk &amp; compliance</span><span>Operational resilience</span><span>Information security</span><span>Change &amp; release</span><span>Production support</span><span>Data protection &amp; privacy</span>
+    <span>Technology risk &amp; controls</span><span>Governance, risk &amp; compliance</span><span>Operational resilience</span><span>Information security</span><span>Change &amp; release</span><span>Production support</span><span>Data protection &amp; privacy</span>
   </div>
 </div>
 
-<section class="band" id="path" aria-labelledby="path-h">
+<section class="band" id="fit" aria-labelledby="fit-h">
   <div class="wrap">
-    <p class="eyebrow mono">The throughline</p>
-    <h2 id="path-h" class="rv">Three careers, <em>one instinct</em>.</h2>
-    <p class="kicker rv">I didn't take a straight line here, and that's my edge. Each step taught me to look at a system and ask what could go wrong.</p>
-    <div class="path">
-      <article class="step rv" style="--c:var(--pink)">
-        <div class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M19.5 12.6 12 20l-7.5-7.4A5 5 0 0 1 12 6a5 5 0 0 1 7.5 6.6z"/><path d="M9 12h2l1-2 2 4 1-2h1"/></svg></div>
-        <span class="mono">01 · Until 2021</span>
-        <h3>Nursing</h3>
-        <p class="where">BSc Nursing Studies, Glasgow Caledonian</p>
-        <p>Where I learned that safety lives in the details, and that people depend on getting them right.</p>
-      </article>
-      <article class="step rv" style="--c:var(--violet)">
-        <div class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m8 8-4 4 4 4M16 8l4 4-4 4M13.5 5l-3 14"/></svg></div>
-        <span class="mono">02 · 2022 – 2026</span>
-        <h3>Engineering</h3>
-        <p class="where">MSc Strathclyde → Wiley Edge → JPMorgan Chase</p>
-        <p>Delivering security fixes, access controls, upgrades and releases on a large bank's production systems.</p>
-      </article>
-      <article class="step now rv" style="--c:var(--coral)">
+    <p class="eyebrow mono">Where I fit</p>
+    <h2 id="fit-h" class="rv">The roles I'm <em>aiming for</em>.</h2>
+    <p class="kicker rv">Non-coding analyst roles in tech and compliance at finance firms in Glasgow or Edinburgh. Each one draws on work I've already done.</p>
+    <div class="roles">
+      <article class="role rv" style="--c:var(--coral)">
         <div class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 4.5 6v5.5c0 4.6 3.2 8.4 7.5 9.5 4.3-1.1 7.5-4.9 7.5-9.5V6z"/><path d="m8.8 12 2.2 2.2 4.4-4.4"/></svg></div>
-        <span class="mono">03 · Next</span>
-        <h3>Risk &amp; controls</h3>
-        <p class="where">Glasgow or Edinburgh</p>
-        <p>Overseeing the kinds of systems I used to build, with an engineer's understanding of how change really happens.</p>
+        <span class="mono">01</span>
+        <h3>Technology risk &amp; controls</h3>
+        <p class="aka">GRC analyst · IT risk and control analyst · Controls assurance analyst · Operational resilience analyst</p>
+        <p class="why"><b>Why I fit:</b> I delivered access-permission changes and built a live kill-switch API that removed cluster admin permissions after a data centre outage.</p>
+      </article>
+      <article class="role rv" style="--c:var(--violet)">
+        <div class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="10.5" width="14" height="10" rx="2.5"/><path d="M8.5 10.5V7.5a3.5 3.5 0 0 1 7 0v3"/><path d="M12 14.5v2.5"/></svg></div>
+        <span class="mono">02</span>
+        <h3>Information security, governance side</h3>
+        <p class="aka">Security questionnaires · Risk assessments · Documentation · Advice</p>
+        <p class="why"><b>Why I fit:</b> I fixed SAST findings, including injection risks, and followed secure development and documentation standards in a regulated bank.</p>
+      </article>
+      <article class="role rv" style="--c:var(--sky)">
+        <div class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12a8 8 0 0 1 13.7-5.6L20 8.5"/><path d="M20 4v4.5h-4.5"/><path d="M20 12a8 8 0 0 1-13.7 5.6L4 15.5"/><path d="M4 20v-4.5h4.5"/></svg></div>
+        <span class="mono">03</span>
+        <h3>Application support, change &amp; release</h3>
+        <p class="aka">Application support analyst · Production support analyst · Change and release analyst</p>
+        <p class="why"><b>Why I fit:</b> I ran releases on the release management rota, investigated platform issues from logs and guided new SRE team members onto the weekly rota.</p>
+      </article>
+      <article class="role rv" style="--c:var(--mint);--c-ink:#0a7d5a">
+        <div class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="3.5"/><path d="M5 20c.8-3.6 3.6-5.5 7-5.5s6.2 1.9 7 5.5"/></svg></div>
+        <span class="mono">04</span>
+        <h3>Data protection &amp; privacy</h3>
+        <p class="aka">Data protection analyst · Privacy analyst</p>
+        <p class="why"><b>Why I fit:</b> I'm keen on GDPR and how personal data is handled, and I've worked on access controls for a bank's production data systems.</p>
       </article>
     </div>
-    <p class="thread rv">Patients, then production systems, now your data: I've always been in the business of <mark>keeping things safe</mark>.</p>
+    <p class="thread rv">I've built and released changes to a bank's production systems. Now I want to help <mark>keep them safe</mark>.</p>
   </div>
 </section>
 
@@ -277,7 +281,7 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px}
     <h2 id="now-h" class="rv">Right now</h2>
     <p class="kicker rv">A quick snapshot of where I am and what I'm after.</p>
     <div class="now-grid">
-      <div class="now-card rv"><span class="mono">Looking for</span><p>Non-coding associate or analyst roles in technology risk and controls, and data protection, where my engineering background helps me understand the systems I'm overseeing. Ideally at finance firms in Glasgow or Edinburgh.</p></div>
+      <div class="now-card rv"><span class="mono">Looking for</span><p>Non-coding analyst roles in tech and compliance at finance firms in Glasgow or Edinburgh, where my engineering background helps me understand the systems I'm overseeing.</p></div>
       <div class="now-card rv"><span class="mono">Interested in</span><p>Governance, risk and compliance, and data protection: how organisations keep their systems and people's data safe.</p></div>
       <div class="now-card rv"><span class="mono">What I bring</span><p>Hands-on experience of how changes, access and security fixes really get delivered in a large bank's production systems.</p></div>
     </div>
@@ -377,7 +381,7 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px}
   <div class="wrap">
     <p class="eyebrow mono">Education</p>
     <h2 id="edu-h" class="rv">Learning, <em>twice over</em>.</h2>
-    <p class="kicker rv">A health-sciences degree, then a pivot into software.</p>
+    <p class="kicker rv">A health-sciences degree, then a master's in software development.</p>
     <div class="edu">
       <div class="deg rv" style="--k:var(--violet)"><span class="mono">2022</span><h3>MSc Software Development</h3><p>University of Strathclyde</p></div>
       <div class="deg rv" style="--k:var(--amber)"><span class="mono">Certificate</span><h3>CFGdegree (Python)</h3><p>Code First Girls</p></div>
@@ -390,7 +394,7 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px}
   <div class="wrap">
     <p class="eyebrow mono" style="color:#fff;justify-content:center">Get in touch</p>
     <h2 id="contact-h" class="rv">Let's talk <em>risk</em>.</h2>
-    <p class="rv">Hiring for a risk, controls, change or data protection role in Glasgow or Edinburgh? I'd love to hear from you.</p>
+    <p class="rv">Hiring a technology risk, information security, change and release or data protection analyst in Glasgow or Edinburgh? I'd love to hear from you.</p>
     <div class="cta rv">
       <a class="btn btn-hot" href="https://www.linkedin.com/in/bernice-e-8a4974108" rel="noopener">Message me on LinkedIn <span aria-hidden="true">→</span></a>
       <a class="btn btn-ghost" href="https://github.com/brnce" rel="noopener">GitHub</a>
