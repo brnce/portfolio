@@ -4,211 +4,297 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Bernice Esiemot — Portfolio</title>
+<meta name="description" content="Bernice Esiemot: engineer moving into technology risk and controls, change and release management, and data protection. Glasgow.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght,SOFT@0,9..144,400..800,50;1,9..144,400..700,100&family=Instrument+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
 <style>
-/* VOICE: personal, warm, conversational; notes from a real person, not a CV
-   IDEA: a well-used passport: stamps from places, pages for each part of life
-   PICTURE: a cluster of ink passport stamps beside the intro, slightly rotated, overlapping
-   COLOUR and TYPE: paper white, near-black ink, deep emerald + soft blush, one stamp red; Newsreader + Instrument Sans
-   LAYOUT: intro + stamps, then numbered-free "pages": now, work, made, writing, education, contact */
-:root{color-scheme:light dark;
-  --bg:light-dark(#fbfaf6,#111412);--ink:light-dark(#17181a,#ecebe6);--muted:light-dark(#5d6160,#a3a8a5);
-  --line:light-dark(#e4e2da,#2a2f2c);--green:light-dark(#0a7d5a,#4fe0ad);--blush:light-dark(#ffd23f,#3b3110);
-  --red:light-dark(#e8432f,#ff7a66);--card:light-dark(#ffffff,#181c1a);
-  --pink:#ff4f9a;--sun-ink:#d99000;--cobalt:#2f5bea;--sun:#ffc928;--coral:#ff6b4a;--emerald:#0fa36f}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
-*{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Instrument Sans",system-ui,sans-serif;overflow-x:clip}
-a{color:var(--green);text-underline-offset:3px}
-a:focus-visible,button:focus-visible{outline:3px solid var(--green);outline-offset:3px;border-radius:4px}
-.band{padding:clamp(28px,4vw,64px) max(5vw,16px)}
-.wrap{max-width:1080px;margin:0 auto}
-nav{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;padding-top:20px;padding-bottom:0}
-nav .name{font:600 20px Newsreader,serif}
-nav ul{display:flex;flex-wrap:wrap;gap:4px 18px;list-style:none;margin:0;padding:0;font-size:15px}
-nav a{color:var(--ink);text-decoration:none;padding:10px 0;display:inline-block}
-nav a:hover{color:var(--green)}
-.hero{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:center}
-h1{font:500 clamp(40px,6.4vw,68px)/1.02 Newsreader,serif;margin:0 0 20px;text-wrap:balance;letter-spacing:-.01em}
-h1 em{font-style:italic}
-.lede{font-size:clamp(17px,1.6vw,19px);max-width:34em;margin:0 0 22px}
-.tags{display:flex;flex-wrap:wrap;gap:8px;margin:0;padding:0;list-style:none}
-.tags li{border:1px solid var(--line);border-radius:999px;padding:6px 14px;font-size:14px;background:var(--card)}
-.collage{position:relative;aspect-ratio:1/1.02;max-width:520px;width:100%;justify-self:center}
-.ph{position:absolute;margin:0;background:#fff;padding:10px 10px 12px;border-radius:6px;box-shadow:0 18px 40px rgba(20,20,30,.22)}
-.ph img{display:block;width:100%;height:100%;object-fit:cover;border-radius:3px}
-.p1{left:13%;top:3%;width:74%;height:92%;transform:rotate(-2.5deg);z-index:2}
-.p2{left:0;top:38%;width:36%;height:48%;transform:rotate(-9deg);z-index:1}
-.p3{right:0;top:30%;width:36%;height:50%;transform:rotate(8deg);z-index:3}
-.stamp{position:absolute;z-index:4;display:grid;place-items:center;text-align:center;font:700 13px/1.1 "Instrument Sans",sans-serif;color:var(--c);background:rgba(255,255,255,.9);border:3px solid var(--c);box-shadow:inset 0 0 0 3px #fff,inset 0 0 0 4.5px var(--c);padding:10px 12px;border-radius:10px;transform:rotate(var(--r,0deg))}
-.stamp b{display:block;font:600 19px/1 Newsreader,serif;margin-bottom:3px}
-.stamp.round{border-radius:50%;width:104px;height:104px;padding:0}
-.collage .s1{--c:var(--coral);--r:-14deg;left:0;top:10%}
-.collage .s2{--c:var(--red);--r:10deg;right:0;top:3%}
-.collage .s3{--c:var(--emerald);--r:-6deg;right:0;bottom:4%}
-.skills{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:18px}
-.sk{background:var(--card);border:1px solid var(--line);border-top:5px solid var(--k);border-radius:14px;padding:20px 22px}
-.sk h3{font:600 20px Newsreader,serif;margin:0 0 6px}
-.sk p{margin:0;font-size:15.5px}
-.avatar{justify-self:center;width:min(380px,78vw);aspect-ratio:1;border-radius:50%;padding:10px;background:conic-gradient(from 200deg,var(--cobalt),var(--emerald),var(--sun),var(--coral),var(--pink),var(--cobalt));box-shadow:0 24px 50px rgba(20,20,40,.18)}
-.avatar img{display:block;width:100%;height:100%;border-radius:50%;object-fit:cover;border:6px solid var(--bg)}
-.job .intro{color:var(--muted);margin:0 0 10px}
-/* made */
-.made{background:#1f2a55;color:#f3f1ea;overflow:hidden}
-.made h2{color:#fff}
-.made-grid{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:clamp(28px,5vw,72px);align-items:center}
-.made-lede{color:#c9cfe6;max-width:34em;margin:0 0 28px}
-.app-name{display:flex;gap:14px;align-items:center;margin-bottom:18px}
-.app-name h3{font:600 28px/1.1 Newsreader,serif;margin:0;color:#fff}
-.app-name p{margin:2px 0 0;color:#c9cfe6;font-size:15px}
-.feats{list-style:none;margin:0 0 20px;padding:0;display:grid;gap:10px}
-.feats li{background:rgba(255,255,255,.07);border-left:4px solid #e2483b;border-radius:8px;padding:10px 14px;font-size:15.5px}
-.feats li:nth-child(even){border-left-color:#e9a23b}
-.feats b{color:#fff}
-.stack-line{font-size:14px;color:#9fa8cc;margin:0}
-.phone-wrap{position:relative;justify-self:center;padding:20px 30px}
-.phone{width:min(290px,72vw);aspect-ratio:9/18.5;background:#0d1124;border-radius:42px;padding:12px;box-shadow:0 30px 60px rgba(0,0,0,.45),0 0 0 2px #3a4470;transform:rotate(4deg);position:relative}
-.notch{position:absolute;top:18px;left:50%;width:84px;height:22px;margin-left:-42px;background:#0d1124;border-radius:12px;z-index:2}
-.scr{background:#f6f1e7;color:#1f2a55;border-radius:32px;height:100%;padding:44px 14px 12px;display:flex;flex-direction:column;gap:8px;overflow:hidden;font-size:12.5px}
-.ph-top{display:flex;justify-content:space-between;font:600 13px Newsreader,serif}
-.ph-top span:last-child{font:500 11px "Instrument Sans",sans-serif;color:#e2483b}
-.bp{background:#fff;border-radius:14px;box-shadow:0 6px 16px rgba(31,42,85,.15);overflow:hidden}
-.bp-route{display:flex;justify-content:space-between;align-items:center;padding:12px 12px 8px}
-.bp-route b{font:700 22px/1 "Instrument Sans",sans-serif;display:block}
-.bp-route small{font-size:10.5px;color:#6b7090}
-.bp-clock{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;padding:0 12px 10px}
-.bp-clock div{background:#1f2a55;color:#fff;border-radius:8px;text-align:center;padding:6px 0}
-.bp-clock b{font:600 20px/1 Newsreader,serif;display:block}
-.bp-clock small{font-size:10px;color:#c9cfe6}
-.bp-stub{display:flex;justify-content:space-between;background:#e2483b;color:#fff;padding:7px 12px;font-size:11px;font-weight:600;border-top:2px dashed #fff}
-.ph-h{font:600 14px Newsreader,serif;margin-top:4px}
-.it{display:flex;gap:8px;align-items:center;background:#fff;border-radius:10px;padding:8px 10px}
-.it i{width:8px;height:8px;border-radius:50%;flex:none}
-.it b{margin-right:4px}
-.eats{display:flex;gap:6px;flex-wrap:wrap}.eats span{border-radius:999px;padding:5px 10px;font-weight:600;font-size:11.5px}
-.mock-cap{text-align:center;font-size:13px;color:#9fa8cc;margin:22px 0 0}
-.tabs{margin-top:auto;display:grid;grid-template-columns:repeat(4,1fr);background:#fff;border-radius:14px;padding:6px;text-align:center;font-size:11px;color:#6b7090}
-.tabs .on{background:#1f2a55;color:#fff;border-radius:9px;padding:4px 0}
-.badge{position:absolute;font:700 13px "Instrument Sans",sans-serif;padding:8px 14px;border-radius:999px;box-shadow:0 8px 18px rgba(0,0,0,.3)}
-.b1{background:#e9a23b;color:#1f2a55;top:3%;left:0;transform:rotate(-8deg)}
-.b2{background:#e2483b;color:#fff;bottom:16%;right:0;transform:rotate(7deg)}
-@media(max-width:760px){.made-grid{grid-template-columns:1fr}.phone-wrap{padding:10px 24px}}
-/* places */
-.places{background:var(--cobalt);color:#fff}
-.places h2{color:#fff}.places .kicker{color:#dbe3ff}
-.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,280px),1fr));gap:32px 26px}
-.card{position:relative;margin:0;background:#fff;color:#17181a;padding:10px 10px 14px;border-radius:6px;box-shadow:0 14px 30px rgba(0,0,20,.3);transform:rotate(var(--t,0deg));transition:transform .25s}
-.card:nth-child(odd){--t:-2deg}.card:nth-child(even){--t:2.2deg}
-.card:hover{transform:rotate(0) translateY(-4px)}
-.card img{display:block;width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:3px}
-.card figcaption{font:500 17px Newsreader,serif;padding:10px 4px 0}
-.card figcaption span{display:block;font:400 14px "Instrument Sans",sans-serif;color:#5d6160}
-.card .stamp{right:-10px;top:-14px;font-size:11px}
-.card .stamp b{font-size:16px}
-.solo{aspect-ratio:4/5;display:grid;place-items:center;border-radius:3px;background:var(--bgc)}
-.solo .stamp{position:static;transform:rotate(-8deg);font-size:12px;padding:14px 16px}
-.solo .stamp b{font-size:24px}
-h2{font:500 clamp(30px,3.6vw,42px)/1.08 Newsreader,serif;margin:0 0 8px;text-wrap:balance}
-.kicker{color:var(--muted);margin:0 0 28px;max-width:40em}
-hr{border:0;border-top:1px solid var(--line);margin:0}
-.now{background:var(--blush)}.now .kicker{color:var(--ink);opacity:.75}
-.now-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:24px}
-.now-grid h3{font:600 15px "Instrument Sans",sans-serif;margin:0 0 6px;color:var(--ink)}
-.now-grid p{margin:0}
-.job{display:grid;grid-template-columns:220px minmax(0,1fr);gap:24px;padding:24px 0;border-top:1px solid var(--line)}
-.job .when{color:var(--muted);font-size:15px}
-.job .when strong{display:block;color:var(--ink);font:600 19px Newsreader,serif;margin-bottom:2px}
-.job h3{font:600 20px Newsreader,serif;margin:0 0 10px}
-.job ul{margin:0;padding-left:1.1em}
-.job li{margin-bottom:8px}
-.projects{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:20px}
-.proj{background:var(--card);border:1px solid var(--line);border-radius:18px;overflow:hidden;display:flex;flex-direction:column}
-.proj .art{height:150px;display:block}
-.proj .body{padding:20px 22px 24px}
-.proj h3{font:600 22px Newsreader,serif;margin:0 0 4px}
-.proj .stack{font-size:14px;color:var(--muted);margin:0 0 10px}
-.proj p{margin:0}
-.note{font-size:15px;color:var(--muted);margin-top:20px;max-width:46em}
-.writing{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:start}
-blockquote{margin:0;font:italic 400 clamp(24px,3vw,32px)/1.25 Newsreader,serif;border-left:3px solid var(--green);padding-left:20px}
-.edu{list-style:none;margin:0;padding:0}
-.edu li{display:flex;justify-content:space-between;gap:16px;padding:16px 0;border-top:1px solid var(--line);flex-wrap:wrap}
-.edu span{color:var(--muted);white-space:nowrap}
-.contact{background:#d81b6a;color:#f4f7f5}
-.contact h2{color:#fff}
-.contact p{color:#fff0f6;max-width:36em}
-.links{display:flex;flex-wrap:wrap;gap:12px;margin-top:20px}
-.links a{color:#b0125a;background:#fbfaf6;border-radius:999px;padding:12px 20px;text-decoration:none;font-weight:600;min-height:44px;display:inline-flex;align-items:center}
-.links a:focus-visible{outline-color:#fff}
-footer{font-size:14px;color:var(--muted)}
-@media(max-width:760px){
-  .hero,.writing{grid-template-columns:1fr}
-  .collage{max-width:400px}
-  .cards{grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 14px}
-  .card{padding:6px 6px 10px}.card figcaption{font-size:15px}.card figcaption span{font-size:13px}
-  .card .stamp{transform:rotate(var(--r)) scale(.78);right:-14px;top:-18px}
-  .solo .stamp{transform:rotate(-8deg) scale(.8)}
-  .stamp.round{width:86px;height:86px}
-  .job{grid-template-columns:1fr;gap:8px}
+:root{
+  --ink:#0e1830;--ink-2:#17244a;--cream:#f7f2e8;--paper:#fffdf8;--line:#e5dccb;
+  --text:#1a1f2e;--muted:#5b6070;--coral:#ff5a3c;--mint:#2fd3a0;--amber:#ffb627;
+  --violet:#7b61ff;--sky:#4aa8ff;--pink:#ff4f9a;
+  --serif:"Fraunces",Georgia,serif;--sans:"Instrument Sans",system-ui,sans-serif;--mono:"JetBrains Mono",ui-monospace,monospace;
 }
-@media(prefers-reduced-motion:no-preference){
-  .collage .stamp{animation:press .5s cubic-bezier(.2,.9,.3,1.3) both}
-  .collage .s2{animation-delay:.15s}.collage .s3{animation-delay:.3s}
-  @keyframes press{from{opacity:0;transform:rotate(var(--r)) scale(1.35)}to{opacity:1;transform:rotate(var(--r)) scale(1)}}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:80px}
+body{margin:0;background:var(--cream);color:var(--text);font:17px/1.65 var(--sans);overflow-x:clip;-webkit-font-smoothing:antialiased}
+img{max-width:100%}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--coral);outline-offset:3px;border-radius:6px}
+.wrap{max-width:1140px;margin:0 auto;padding:0 max(5vw,16px)}
+.band{padding:clamp(64px,9vw,120px) 0}
+.mono{font-family:var(--mono);font-size:12.5px;letter-spacing:.12em;text-transform:uppercase}
+.eyebrow{display:inline-flex;align-items:center;gap:10px;color:var(--coral);margin:0 0 18px}
+.eyebrow::before{content:"";width:28px;height:2px;background:currentColor}
+h1,h2,h3{font-family:var(--serif);font-weight:600;letter-spacing:-.02em;margin:0}
+h2{font-size:clamp(36px,5vw,60px);line-height:1.02;margin-bottom:16px;text-wrap:balance}
+h2 em,h1 em{font-style:italic;font-weight:500}
+.kicker{color:var(--muted);max-width:38em;margin:0 0 48px;font-size:18px}
+
+/* ---------- nav ---------- */
+.nav{position:sticky;top:0;z-index:50;background:rgba(14,24,48,.82);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);color:#fff;border-bottom:1px solid rgba(255,255,255,.08)}
+.nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:64px;flex-wrap:wrap}
+.logo{font:700 20px var(--serif);text-decoration:none;display:flex;align-items:center;gap:10px}
+.logo i{width:30px;height:30px;border-radius:9px;background:var(--coral);display:grid;place-items:center;font:700 15px var(--serif);font-style:normal;color:var(--ink);transform:rotate(-6deg)}
+.nav ul{display:flex;gap:4px 22px;list-style:none;margin:0;padding:0;font-size:15px;flex-wrap:wrap}
+.nav ul a{text-decoration:none;opacity:.8;padding:8px 0;display:inline-block;transition:opacity .2s,color .2s}
+.nav ul a:hover{opacity:1;color:var(--mint)}
+.status{display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:600;background:rgba(47,211,160,.14);color:var(--mint);padding:6px 12px;border-radius:999px}
+.status b{width:8px;height:8px;border-radius:50%;background:var(--mint);box-shadow:0 0 0 0 rgba(47,211,160,.7);animation:ping 2s infinite}
+@keyframes ping{70%{box-shadow:0 0 0 9px rgba(47,211,160,0)}100%{box-shadow:0 0 0 0 rgba(47,211,160,0)}}
+
+/* ---------- hero ---------- */
+.hero{background:var(--ink);color:#f4efe4;position:relative;overflow:hidden;padding:clamp(56px,8vw,110px) 0 clamp(72px,9vw,120px)}
+.hero::before{content:"";position:absolute;inset:0;background:
+  radial-gradient(600px 400px at 85% 20%,rgba(123,97,255,.35),transparent 70%),
+  radial-gradient(500px 380px at 10% 100%,rgba(255,90,60,.22),transparent 70%);pointer-events:none}
+.hero::after{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.04) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.04) 1px,transparent 1px);background-size:48px 48px;mask-image:linear-gradient(to bottom,#000,transparent 85%);pointer-events:none}
+.hero-grid{position:relative;z-index:1;display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:clamp(36px,5vw,72px);align-items:center}
+.hero h1{font-size:clamp(46px,7.4vw,94px);line-height:.98;font-weight:600;margin-bottom:28px;text-wrap:balance}
+.hero h1 .hi{display:block;color:var(--amber);font-style:italic;font-weight:400}
+.hero h1 em{background:linear-gradient(100deg,var(--coral),var(--pink) 55%,var(--violet));-webkit-background-clip:text;background-clip:text;color:transparent;padding-right:.08em}
+.lede{font-size:clamp(17px,1.5vw,19px);color:#c8ccdb;max-width:34em;margin:0 0 32px}
+.lede strong{color:#fff;font-weight:600}
+.cta{display:flex;flex-wrap:wrap;gap:12px}
+.btn{display:inline-flex;align-items:center;gap:10px;min-height:50px;padding:0 24px;border-radius:999px;font-weight:600;text-decoration:none;transition:transform .2s,background .2s,box-shadow .2s}
+.btn-hot{background:var(--coral);color:var(--ink);box-shadow:0 10px 30px rgba(255,90,60,.35)}
+.btn-hot:hover{transform:translateY(-2px);box-shadow:0 14px 36px rgba(255,90,60,.5)}
+.btn-ghost{border:1.5px solid rgba(255,255,255,.28);color:#fff}
+.btn-ghost:hover{background:rgba(255,255,255,.08)}
+.btn span{transition:transform .2s}.btn:hover span{transform:translateX(4px)}
+
+.portrait{position:relative;justify-self:center;width:min(420px,82vw);aspect-ratio:1}
+.ring{position:absolute;inset:0;width:100%;height:100%;animation:spin 40s linear infinite}
+.ring text{font:700 13.5px var(--mono);letter-spacing:.32em;fill:#c8ccdb;text-transform:uppercase}
+@keyframes spin{to{transform:rotate(360deg)}}
+.photo{position:absolute;inset:12%;border-radius:50%;padding:7px;background:conic-gradient(from 210deg,var(--coral),var(--amber),var(--mint),var(--sky),var(--violet),var(--pink),var(--coral))}
+.photo img{display:block;width:100%;height:100%;border-radius:50%;object-fit:cover;border:5px solid var(--ink)}
+.chip{position:absolute;z-index:2;display:flex;align-items:center;gap:8px;background:var(--paper);color:var(--ink);font-size:13.5px;font-weight:600;padding:9px 14px;border-radius:12px;box-shadow:0 14px 30px rgba(0,0,0,.35);white-space:nowrap}
+.chip i{width:22px;height:22px;border-radius:6px;display:grid;place-items:center;font-style:normal;font-size:12px;color:#fff}
+.c1{left:-4%;top:14%;transform:rotate(-6deg)}.c1 i{background:var(--mint);color:var(--ink)}
+.c2{right:-6%;top:46%;transform:rotate(5deg)}.c2 i{background:var(--coral)}
+.c3{left:4%;bottom:6%;transform:rotate(-3deg)}.c3 i{background:var(--violet)}
+
+/* ---------- marquee ---------- */
+.marquee{background:var(--coral);color:var(--ink);overflow:hidden;border-block:2px solid var(--ink);transform:rotate(-1.2deg);margin:-22px -10px 0;position:relative;z-index:3}
+.track{display:flex;width:max-content;animation:slide 38s linear infinite}
+.track span{font:600 clamp(20px,2.4vw,28px)/1 var(--serif);font-style:italic;padding:18px 0;white-space:nowrap}
+.track span::after{content:"✦";font-style:normal;margin:0 28px;font-size:.7em;vertical-align:middle}
+@keyframes slide{to{transform:translateX(-50%)}}
+
+/* ---------- throughline ---------- */
+.path{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;position:relative;counter-reset:step}
+.path::before{content:"";position:absolute;left:8%;right:8%;top:44px;border-top:2px dashed #cfc3ab;z-index:0}
+.step{position:relative;z-index:1;background:var(--paper);border:1px solid var(--line);border-radius:22px;padding:28px 26px 30px;transition:transform .25s,box-shadow .25s}
+.step:hover{transform:translateY(-6px);box-shadow:0 22px 40px rgba(14,24,48,.12)}
+.step .ico{width:64px;height:64px;border-radius:18px;display:grid;place-items:center;margin-bottom:22px;background:var(--c);color:#fff;transform:rotate(-4deg)}
+.step .ico svg{width:30px;height:30px}
+.step .mono{color:var(--muted);display:block;margin-bottom:6px}
+.step h3{font-size:28px;margin-bottom:6px}
+.step .where{font-weight:600;color:var(--c-ink,var(--c));margin:0 0 12px;font-size:15px}
+.step p{margin:0;color:var(--muted)}
+.step.now{background:var(--ink);color:#f4efe4;border-color:var(--ink)}
+.step.now p{color:#c8ccdb}.step.now .mono{color:#9aa1bc}
+.thread{margin:44px auto 0;text-align:center;font:italic 500 clamp(22px,2.8vw,32px)/1.3 var(--serif);max-width:26em;text-wrap:balance}
+.thread mark{background:linear-gradient(transparent 58%,rgba(255,182,39,.55) 58%);color:inherit;padding:0 .1em}
+
+/* ---------- now ---------- */
+.now-sec{background:var(--amber);position:relative;overflow:hidden}
+.now-sec .eyebrow{color:var(--ink)}
+.now-sec .kicker{color:#3d3420}
+.now-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:18px}
+.now-card{background:var(--paper);border:2px solid var(--ink);border-radius:20px;padding:26px;box-shadow:6px 6px 0 var(--ink);transition:transform .2s,box-shadow .2s}
+.now-card:hover{transform:translate(-3px,-3px);box-shadow:9px 9px 0 var(--ink)}
+.now-card .mono{display:inline-block;background:var(--ink);color:var(--amber);padding:4px 10px;border-radius:6px;margin-bottom:14px;font-size:11.5px}
+.now-card p{margin:0}
+
+/* ---------- experience ---------- */
+.timeline{position:relative;padding-left:44px}
+.timeline::before{content:"";position:absolute;left:11px;top:10px;bottom:10px;width:2px;background:linear-gradient(var(--coral),var(--violet),var(--mint))}
+.job{position:relative;background:var(--paper);border:1px solid var(--line);border-radius:22px;padding:clamp(22px,3vw,36px);margin-bottom:24px}
+.job::before{content:"";position:absolute;left:-41px;top:34px;width:18px;height:18px;border-radius:50%;background:var(--cream);border:4px solid var(--dot,var(--coral))}
+.job-head{display:flex;justify-content:space-between;align-items:flex-start;gap:8px 20px;flex-wrap:wrap;margin-bottom:14px}
+.job h3{font-size:clamp(22px,2.4vw,28px);line-height:1.15}
+.org{color:var(--muted);margin:4px 0 0;font-size:15.5px}
+.org b{color:var(--text)}
+.date{font-family:var(--mono);font-size:13px;font-weight:700;background:var(--ink);color:#fff;padding:6px 12px;border-radius:8px;white-space:nowrap}
+.job .intro{color:var(--muted);margin:0 0 12px}
+.job ul{margin:0;padding:0;list-style:none;display:grid;gap:10px}
+.job li{position:relative;padding-left:30px}
+.job li::before{content:"";position:absolute;left:0;top:.3em;width:18px;height:18px;border-radius:5px;background:var(--dot,var(--coral)) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%230e1830' stroke-width='3.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5'/%3E%3C/svg%3E") center/13px no-repeat}
+.hl{display:flex;flex-wrap:wrap;gap:14px;margin:26px 0 0;padding:20px 0 0;border-top:1px dashed var(--line)}
+.stat{flex:1 1 150px}
+.stat b{display:block;font:700 clamp(34px,4vw,46px)/1 var(--serif);color:var(--ink)}
+.stat span{font-size:14px;color:var(--muted)}
+
+/* ---------- skills / controls ---------- */
+.skills-sec{background:var(--ink);color:#f4efe4;position:relative;overflow:hidden}
+.skills-sec .kicker{color:#aeb4cb}
+.skills-head{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:32px;align-items:end;margin-bottom:48px}
+.skills-head .kicker{margin:0}
+.heat{display:grid;grid-template-columns:auto repeat(5,26px);grid-template-rows:repeat(5,26px) auto;gap:4px;align-items:center}
+.heat i{display:block;width:26px;height:26px;border-radius:5px;opacity:.9}
+.heat .ax{font:700 10px var(--mono);color:#8d94b0;letter-spacing:.1em;writing-mode:vertical-rl;transform:rotate(180deg);grid-row:1/6;text-align:center}
+.heat .ax-x{writing-mode:horizontal-tb;transform:none;grid-row:6;grid-column:2/7;text-align:center}
+.heat .dot{position:relative}
+.heat .dot::after{content:"";position:absolute;inset:7px;border-radius:50%;background:#fff;box-shadow:0 0 0 3px rgba(255,255,255,.3)}
+.controls{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,320px),1fr));gap:18px}
+.ctrl{background:var(--ink-2);border:1px solid rgba(255,255,255,.08);border-radius:20px;padding:24px;position:relative;overflow:hidden;transition:transform .25s,border-color .25s}
+.ctrl::before{content:"";position:absolute;left:0;top:0;bottom:0;width:5px;background:var(--k)}
+.ctrl:hover{transform:translateY(-4px);border-color:var(--k)}
+.ctrl-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:16px}
+.ctrl-id{font:700 12px var(--mono);letter-spacing:.1em;color:var(--k)}
+.pass{font:700 11px var(--mono);letter-spacing:.1em;color:var(--mint);background:rgba(47,211,160,.12);padding:4px 9px;border-radius:999px}
+.ctrl h3{font-size:24px;margin-bottom:10px}
+.ctrl .ev{font:700 11px var(--mono);letter-spacing:.12em;color:#8d94b0;display:block;margin-bottom:4px}
+.ctrl p{margin:0;color:#c8ccdb;font-size:15.5px}
+.tools{margin-top:36px;display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.tools .mono{color:#8d94b0;margin-right:6px}
+.tools span:not(.mono){border:1px solid rgba(255,255,255,.18);border-radius:999px;padding:6px 14px;font-size:14px}
+.tools small{color:#8d94b0;font-size:13px}
+
+/* ---------- education ---------- */
+.edu{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:18px}
+.deg{background:var(--paper);border:1px solid var(--line);border-radius:20px;padding:26px;border-top:6px solid var(--k)}
+.deg .mono{color:var(--muted)}
+.deg h3{font-size:23px;margin:10px 0 6px;line-height:1.2}
+.deg p{margin:0;color:var(--muted)}
+
+/* ---------- contact ---------- */
+.contact{background:linear-gradient(135deg,var(--violet),var(--pink) 60%,var(--coral));color:#fff;text-align:center;position:relative;overflow:hidden}
+.contact h2{font-size:clamp(48px,9vw,120px);line-height:.95;margin-bottom:22px}
+.contact p{max-width:34em;margin:0 auto 34px;font-size:19px;color:#fff3f7}
+.contact .cta{justify-content:center}
+.contact .btn-hot{background:var(--ink);color:#fff;box-shadow:0 12px 30px rgba(14,24,48,.35)}
+.contact .btn-ghost{border-color:rgba(255,255,255,.7)}
+footer{background:var(--ink);color:#8d94b0;font-size:14px;padding:26px 0}
+footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px}
+
+/* ---------- reveal ---------- */
+.js .rv{opacity:0;transform:translateY(26px);transition:opacity .7s ease,transform .7s cubic-bezier(.2,.8,.2,1)}
+.js .rv.in{opacity:1;transform:none}
+
+@media(max-width:860px){
+  .hero-grid{grid-template-columns:1fr}
+  .portrait{width:min(340px,80vw);order:-1}
+  .path{grid-template-columns:1fr}.path::before{display:none}
+  .skills-head{grid-template-columns:1fr}
+}
+@media(max-width:560px){
+  .nav ul{display:none}
+  .timeline{padding-left:0}.timeline::before,.job::before{display:none}
+  .chip{font-size:12px;padding:7px 10px}
+  .c1{left:-2%}.c2{right:-2%}
+}
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  .js .rv{opacity:1;transform:none}
 }
 </style>
 </head>
 <body>
+<script>document.documentElement.classList.add('js')</script>
 
-<nav class="band wrap" aria-label="Main">
-  <span class="name">Bernice Esiemot</span>
-  <ul>
-    <li><a href="#work">Experience</a></li>
-    <li><a href="#skills">Skills</a></li>
-    <li><a href="#edu-h-sec">Education</a></li>
-    <li><a href="#contact">Contact</a></li>
-  </ul>
+<nav class="nav" aria-label="Main">
+  <div class="wrap">
+    <a class="logo" href="#top"><i aria-hidden="true">B</i>Bernice Esiemot</a>
+    <ul>
+      <li><a href="#path">My path</a></li>
+      <li><a href="#work">Experience</a></li>
+      <li><a href="#skills">Skills</a></li>
+      <li><a href="#edu">Education</a></li>
+    </ul>
+    <span class="status"><b aria-hidden="true"></b>Open to roles</span>
+  </div>
 </nav>
 
-<header class="band">
-  <div class="wrap hero">
+<header class="hero" id="top">
+  <div class="wrap hero-grid">
     <div>
-      <h1>Hi, I'm Bernice. Engineer moving into <em>technology risk</em>.</h1>
-      <p class="lede">I'm based in Glasgow. After Wiley Edge's graduate programme, I spent three and a half years at JPMorgan Chase on the Cassandra Engineering team, delivering security fixes, access controls, upgrades and releases. Now I'm bringing that experience to non-coding roles in technology risk and controls, change and release management, and data protection.</p>
-      <ul class="tags">
-        <li>Tech risk &amp; controls</li>
-        <li>Change &amp; release</li>
-        <li>Data protection</li>
-      </ul>
+      <p class="eyebrow mono">Glasgow · Tech risk · Change · Data protection</p>
+      <h1><span class="hi">Hi, I'm Bernice.</span> Engineer moving into <em>technology risk</em>.</h1>
+      <p class="lede">After Wiley Edge's graduate programme, I spent <strong>three and a half years at JPMorgan Chase</strong> on the Cassandra Engineering team, delivering security fixes, access controls, upgrades and releases. Now I'm bringing that experience to non-coding roles in <strong>technology risk and controls, change and release management, and data protection</strong>.</p>
+      <div class="cta">
+        <a class="btn btn-hot" href="#contact">Let's talk <span aria-hidden="true">→</span></a>
+        <a class="btn btn-ghost" href="#work">See my experience</a>
+      </div>
     </div>
-    <div class="avatar"><img src="img/profile.jpg" alt="Portrait of Bernice Esiemot smiling"></div>
+    <div class="portrait">
+      <svg class="ring" viewBox="0 0 400 400" aria-hidden="true">
+        <defs><path id="circ" d="M200,200 m-186,0 a186,186 0 1,1 372,0 a186,186 0 1,1 -372,0"/></defs>
+        <text><textPath href="#circ">Nurse ✦ Engineer ✦ Risk &amp; Controls ✦ Nurse ✦ Engineer ✦ Risk &amp; Controls ✦</textPath></text>
+      </svg>
+      <div class="photo"><img src="img/profile.jpg" alt="Portrait of Bernice Esiemot smiling"></div>
+      <span class="chip c1"><i aria-hidden="true">✓</i>3½ yrs at JPMorgan Chase</span>
+      <span class="chip c2"><i aria-hidden="true">⚡</i>Kill-switch API, live</span>
+      <span class="chip c3"><i aria-hidden="true">🔒</i>SAST fixes shipped</span>
+    </div>
   </div>
 </header>
 
-<section class="band now" aria-labelledby="now-h">
+<div class="marquee" aria-hidden="true">
+  <div class="track">
+    <span>Change management</span><span>Access controls</span><span>Release governance</span><span>Security remediation</span><span>Data protection</span><span>Incident investigation</span><span>Governance, risk &amp; compliance</span>
+    <span>Change management</span><span>Access controls</span><span>Release governance</span><span>Security remediation</span><span>Data protection</span><span>Incident investigation</span><span>Governance, risk &amp; compliance</span>
+  </div>
+</div>
+
+<section class="band" id="path" aria-labelledby="path-h">
   <div class="wrap">
-    <h2 id="now-h">Right now</h2>
-    <p class="kicker">A quick snapshot, updated December 2026.</p>
+    <p class="eyebrow mono">The throughline</p>
+    <h2 id="path-h" class="rv">Three careers, <em>one instinct</em>.</h2>
+    <p class="kicker rv">I didn't take a straight line here, and that's my edge. Each step taught me to look at a system and ask what could go wrong.</p>
+    <div class="path">
+      <article class="step rv" style="--c:var(--pink)">
+        <div class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M19.5 12.6 12 20l-7.5-7.4A5 5 0 0 1 12 6a5 5 0 0 1 7.5 6.6z"/><path d="M9 12h2l1-2 2 4 1-2h1"/></svg></div>
+        <span class="mono">01 · Until 2021</span>
+        <h3>Nursing</h3>
+        <p class="where">BSc Nursing Studies, Glasgow Caledonian</p>
+        <p>Where I learned that safety lives in the details, and that people depend on getting them right.</p>
+      </article>
+      <article class="step rv" style="--c:var(--violet)">
+        <div class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m8 8-4 4 4 4M16 8l4 4-4 4M13.5 5l-3 14"/></svg></div>
+        <span class="mono">02 · 2022 – 2026</span>
+        <h3>Engineering</h3>
+        <p class="where">MSc Strathclyde → Wiley Edge → JPMorgan Chase</p>
+        <p>Delivering security fixes, access controls, upgrades and releases on a large bank's production systems.</p>
+      </article>
+      <article class="step now rv" style="--c:var(--coral)">
+        <div class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 4.5 6v5.5c0 4.6 3.2 8.4 7.5 9.5 4.3-1.1 7.5-4.9 7.5-9.5V6z"/><path d="m8.8 12 2.2 2.2 4.4-4.4"/></svg></div>
+        <span class="mono">03 · Next</span>
+        <h3>Risk &amp; controls</h3>
+        <p class="where">Glasgow or Edinburgh</p>
+        <p>Overseeing the kinds of systems I used to build, with an engineer's understanding of how change really happens.</p>
+      </article>
+    </div>
+    <p class="thread rv">Patients, then production systems, now your data: I've always been in the business of <mark>keeping things safe</mark>.</p>
+  </div>
+</section>
+
+<section class="band now-sec" aria-labelledby="now-h">
+  <div class="wrap">
+    <p class="eyebrow mono">Status report · December 2026</p>
+    <h2 id="now-h" class="rv">Right now</h2>
+    <p class="kicker rv">A quick snapshot of where I am and what I'm after.</p>
     <div class="now-grid">
-      <div><h3>Looking for</h3><p>I'm now focusing on non-coding associate or analyst roles in technology risk and controls, and data protection, where my engineering background helps me understand the systems I'm overseeing. Ideally at finance firms in Glasgow or Edinburgh.</p></div>
-      <div><h3>Interested in</h3><p>Governance, risk and compliance, and data protection: how organisations keep their systems and people's data safe.</p></div>
-      <div><h3>What I bring</h3><p>Hands-on experience of how changes, access and security fixes really get delivered in a large bank's production systems.</p></div>
+      <div class="now-card rv"><span class="mono">Looking for</span><p>Non-coding associate or analyst roles in technology risk and controls, and data protection, where my engineering background helps me understand the systems I'm overseeing. Ideally at finance firms in Glasgow or Edinburgh.</p></div>
+      <div class="now-card rv"><span class="mono">Interested in</span><p>Governance, risk and compliance, and data protection: how organisations keep their systems and people's data safe.</p></div>
+      <div class="now-card rv"><span class="mono">What I bring</span><p>Hands-on experience of how changes, access and security fixes really get delivered in a large bank's production systems.</p></div>
     </div>
   </div>
 </section>
 
-
-
 <section class="band" id="work" aria-labelledby="work-h">
   <div class="wrap">
-    <h2 id="work-h">Experience</h2>
-    <p class="kicker">From graduate training to Software Engineer II, in plain words.</p>
-    <article class="job">
-      <div class="when"><strong>JPMorgan Chase</strong>Glasgow<br>Oct 2024 – Sep 2026</div>
-      <div>
-        <h3>Software Engineer II, Cassandra Engineering</h3>
+    <p class="eyebrow mono">Experience</p>
+    <h2 id="work-h" class="rv">From graduate trainee to <em>Software Engineer II</em>.</h2>
+    <p class="kicker rv">In plain words, with the risk-relevant parts up front.</p>
+    <div class="timeline">
+      <article class="job rv" style="--dot:var(--coral)">
+        <div class="job-head">
+          <div><h3>Software Engineer II, Cassandra Engineering</h3><p class="org"><b>JPMorgan Chase</b> · Glasgow</p></div>
+          <span class="date">Oct 2024 – Sep 2026</span>
+        </div>
         <ul>
           <li>Built a kill-switch API, now live, that removed cluster admin maintenance permissions after a data centre outage. I weighed up the design options before choosing one.</li>
           <li>Fixed security findings from static code scans (SAST), including injection risks where untrusted input reached database queries.</li>
@@ -218,12 +304,12 @@ footer{font-size:14px;color:var(--muted)}
           <li>Ran releases across all lower environments on the release management rota, monitoring the system to make sure nothing broke.</li>
           <li>Investigated platform issues from logs, and guided new SRE team members as they took over the weekly rota.</li>
         </ul>
-      </div>
-    </article>
-    <article class="job">
-      <div class="when"><strong>JPMorgan Chase</strong>Glasgow · via Wiley Edge<br>Mar 2023 – Oct 2024</div>
-      <div>
-        <h3>Software Engineer (Consultant)</h3>
+      </article>
+      <article class="job rv" style="--dot:var(--violet)">
+        <div class="job-head">
+          <div><h3>Software Engineer (Consultant)</h3><p class="org"><b>JPMorgan Chase</b> · Glasgow · via Wiley Edge</p></div>
+          <span class="date">Mar 2023 – Oct 2024</span>
+        </div>
         <p class="intro">Placed by Wiley Edge with JPMorgan Chase's Cassandra Engineering team, supporting an internal platform for distributed database services.</p>
         <ul>
           <li>Maintained and improved an internal platform that engineering teams use to manage Cassandra database services.</li>
@@ -231,67 +317,98 @@ footer{font-size:14px;color:var(--muted)}
           <li>Followed secure development, change management and documentation standards in a regulated financial-services environment.</li>
           <li>Worked with engineers and platform users to clarify issues, communicate progress and validate fixes.</li>
         </ul>
-      </div>
-    </article>
-    <article class="job">
-      <div class="when"><strong>Wiley Edge</strong>London<br>Oct 2022 – Dec 2022</div>
-      <div>
-        <h3>Java Spring Boot Trainee</h3>
+      </article>
+      <article class="job rv" style="--dot:var(--mint)">
+        <div class="job-head">
+          <div><h3>Java Spring Boot Trainee</h3><p class="org"><b>Wiley Edge</b> · London</p></div>
+          <span class="date">Oct 2022 – Dec 2022</span>
+        </div>
         <p class="intro">A graduate training programme in backend software development.</p>
         <ul>
           <li>Completed a 10-week graduate programme in Java, Spring Boot, REST APIs, databases and testing.</li>
           <li>Built a microservice-based library management system, using source control, code review and testing.</li>
         </ul>
-      </div>
-    </article>
-  </div>
-</section>
-
-<hr>
-
-
-
-<section class="band" id="skills" aria-labelledby="skills-h">
-  <div class="wrap">
-    <h2 id="skills-h">Skills</h2>
-    <p class="kicker">Grounded in work I've actually done.</p>
-    <div class="skills">
-      <div class="sk" style="--k:var(--cobalt)"><h3>Change &amp; release</h3><p>Releases across all lower environments on the release management rota, with monitoring to make sure nothing broke. Changes delivered through to production.</p></div>
-      <div class="sk" style="--k:var(--coral)"><h3>Security remediation</h3><p>Fixing static code scan (SAST) findings, including injection risks where untrusted input reached database queries.</p></div>
-      <div class="sk" style="--k:var(--emerald)"><h3>Access &amp; controls</h3><p>Access-permission changes, and a live kill-switch API that removed cluster admin maintenance permissions after an outage.</p></div>
-      <div class="sk" style="--k:var(--pink)"><h3>Testing &amp; upgrades</h3><p>Upgrade, rolling restart, compatibility and stress testing of a new Cassandra version.</p></div>
-      <div class="sk" style="--k:var(--sun-ink)"><h3>Investigation</h3><p>Investigating platform issues from logs, and supporting the team's weekly operations rota.</p></div>
-      <div class="sk" style="--k:var(--red)"><h3>Communication</h3><p>Presenting research to senior engineers, live demos to the team, handover notes, and onboarding new team members.</p></div>
+      </article>
     </div>
-    <p class="note">Tools and languages: Cassandra, Java and React (team codebase), Java and Spring Boot (Wiley Edge training), Python (Code First Girls CFGdegree).</p>
+    <div class="hl rv">
+      <div class="stat"><b>3½</b><span>years at JPMorgan Chase</span></div>
+      <div class="stat"><b>All</b><span>lower environments covered on the release rota</span></div>
+      <div class="stat"><b>1</b><span>kill-switch API, live in production</span></div>
+      <div class="stat"><b>2</b><span>degrees: MSc and BSc</span></div>
+    </div>
   </div>
 </section>
 
-<hr>
-
-<section class="band" id="edu-h-sec" aria-labelledby="edu-h">
+<section class="band skills-sec" id="skills" aria-labelledby="skills-h">
   <div class="wrap">
-    <h2 id="edu-h">Education</h2>
-    <ul class="edu">
-      <li><strong>MSc Software Development</strong><span>University of Strathclyde · 2022</span></li>
-      <li><strong>CFGdegree (Python)</strong><span>Code First Girls</span></li>
-      <li><strong>BSc Nursing Studies (Adult)</strong><span>Glasgow Caledonian University · 2021</span></li>
-    </ul>
+    <div class="skills-head">
+      <div>
+        <p class="eyebrow mono">Skills, written up as controls</p>
+        <h2 id="skills-h" class="rv">Tested, with <em>evidence</em>.</h2>
+        <p class="kicker rv">Every skill here is grounded in work I've actually done.</p>
+      </div>
+      <div class="heat" aria-hidden="true">
+        <span class="ax">Impact</span>
+        <i style="background:#f6c343"></i><i style="background:#ff9b3d"></i><i style="background:#ff6a3d"></i><i style="background:#ff3d3d"></i><i style="background:#e0213b"></i>
+        <i style="background:#9fd36b"></i><i style="background:#f6c343"></i><i style="background:#ff9b3d"></i><i style="background:#ff6a3d"></i><i style="background:#ff3d3d"></i>
+        <i style="background:#5fcf8a"></i><i style="background:#9fd36b"></i><i style="background:#f6c343" class="dot"></i><i style="background:#ff9b3d"></i><i style="background:#ff6a3d"></i>
+        <i style="background:#2fd3a0"></i><i style="background:#5fcf8a" class="dot"></i><i style="background:#9fd36b"></i><i style="background:#f6c343"></i><i style="background:#ff9b3d"></i>
+        <i style="background:#2fd3a0" class="dot"></i><i style="background:#2fd3a0"></i><i style="background:#5fcf8a"></i><i style="background:#9fd36b"></i><i style="background:#f6c343"></i>
+        <span class="ax ax-x">Likelihood</span>
+      </div>
+    </div>
+    <div class="controls">
+      <div class="ctrl rv" style="--k:var(--sky)"><div class="ctrl-top"><span class="ctrl-id">CTRL-01</span><span class="pass">● EFFECTIVE</span></div><h3>Change &amp; release</h3><span class="ev">Evidence</span><p>Releases across all lower environments on the release management rota, with monitoring to make sure nothing broke. Changes delivered through to production.</p></div>
+      <div class="ctrl rv" style="--k:var(--coral)"><div class="ctrl-top"><span class="ctrl-id">CTRL-02</span><span class="pass">● EFFECTIVE</span></div><h3>Security remediation</h3><span class="ev">Evidence</span><p>Fixing static code scan (SAST) findings, including injection risks where untrusted input reached database queries.</p></div>
+      <div class="ctrl rv" style="--k:var(--mint)"><div class="ctrl-top"><span class="ctrl-id">CTRL-03</span><span class="pass">● EFFECTIVE</span></div><h3>Access &amp; controls</h3><span class="ev">Evidence</span><p>Access-permission changes, and a live kill-switch API that removed cluster admin maintenance permissions after an outage.</p></div>
+      <div class="ctrl rv" style="--k:var(--pink)"><div class="ctrl-top"><span class="ctrl-id">CTRL-04</span><span class="pass">● EFFECTIVE</span></div><h3>Testing &amp; upgrades</h3><span class="ev">Evidence</span><p>Upgrade, rolling restart, compatibility and stress testing of a new Cassandra version.</p></div>
+      <div class="ctrl rv" style="--k:var(--amber)"><div class="ctrl-top"><span class="ctrl-id">CTRL-05</span><span class="pass">● EFFECTIVE</span></div><h3>Investigation</h3><span class="ev">Evidence</span><p>Investigating platform issues from logs, and supporting the team's weekly operations rota.</p></div>
+      <div class="ctrl rv" style="--k:var(--violet)"><div class="ctrl-top"><span class="ctrl-id">CTRL-06</span><span class="pass">● EFFECTIVE</span></div><h3>Communication</h3><span class="ev">Evidence</span><p>Presenting research to senior engineers, live demos to the team, handover notes, and onboarding new team members.</p></div>
+    </div>
+    <div class="tools">
+      <span class="mono">Tools</span>
+      <span>Cassandra</span><span>Java</span><span>React</span><span>Spring Boot</span><span>Python</span>
+      <small>Java and React (team codebase) · Java and Spring Boot (Wiley Edge training) · Python (Code First Girls CFGdegree)</small>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="edu" aria-labelledby="edu-h">
+  <div class="wrap">
+    <p class="eyebrow mono">Education</p>
+    <h2 id="edu-h" class="rv">Learning, <em>twice over</em>.</h2>
+    <p class="kicker rv">A health-sciences degree, then a pivot into software.</p>
+    <div class="edu">
+      <div class="deg rv" style="--k:var(--violet)"><span class="mono">2022</span><h3>MSc Software Development</h3><p>University of Strathclyde</p></div>
+      <div class="deg rv" style="--k:var(--amber)"><span class="mono">Certificate</span><h3>CFGdegree (Python)</h3><p>Code First Girls</p></div>
+      <div class="deg rv" style="--k:var(--pink)"><span class="mono">2021</span><h3>BSc Nursing Studies (Adult)</h3><p>Glasgow Caledonian University</p></div>
+    </div>
   </div>
 </section>
 
 <section class="band contact" id="contact" aria-labelledby="contact-h">
   <div class="wrap">
-    <h2 id="contact-h">Get in touch</h2>
-    <p>Hiring for a risk, controls, change or data protection role in Glasgow or Edinburgh? I'd love to hear from you.</p>
-    <div class="links">
-      <a href="https://www.linkedin.com/in/bernice-e-8a4974108" rel="noopener">LinkedIn</a>
-      <a href="https://github.com/brnce" rel="noopener">GitHub</a>
+    <p class="eyebrow mono" style="color:#fff;justify-content:center">Get in touch</p>
+    <h2 id="contact-h" class="rv">Let's talk <em>risk</em>.</h2>
+    <p class="rv">Hiring for a risk, controls, change or data protection role in Glasgow or Edinburgh? I'd love to hear from you.</p>
+    <div class="cta rv">
+      <a class="btn btn-hot" href="https://www.linkedin.com/in/bernice-e-8a4974108" rel="noopener">Message me on LinkedIn <span aria-hidden="true">→</span></a>
+      <a class="btn btn-ghost" href="https://github.com/brnce" rel="noopener">GitHub</a>
     </div>
   </div>
 </section>
 
-<footer class="band"><div class="wrap">© Bernice Esiemot, 2026.</div></footer>
+<footer><div class="wrap"><span>© Bernice Esiemot, 2026.</span><span>Designed and built in Glasgow.</span></div></footer>
 
+<script>
+(function(){
+  var els=document.querySelectorAll('.rv');
+  if(!('IntersectionObserver' in window)){els.forEach(function(e){e.classList.add('in')});return}
+  var io=new IntersectionObserver(function(entries){
+    entries.forEach(function(en){if(en.isIntersecting){en.target.classList.add('in');io.unobserve(en.target)}})
+  },{threshold:.12,rootMargin:'0px 0px -40px 0px'});
+  els.forEach(function(e){io.observe(e)});
+})();
+</script>
 </body>
 </html>
