@@ -75,13 +75,6 @@ h2 em,h1 em{font-style:italic;font-weight:500}
 .c2{right:-6%;top:46%;transform:rotate(5deg)}.c2 i{background:var(--coral)}
 .c3{left:4%;bottom:6%;transform:rotate(-3deg)}.c3 i{background:var(--violet)}
 
-/* ---------- marquee ---------- */
-.marquee{background:var(--coral);color:var(--ink);overflow:hidden;border-block:2px solid var(--ink);transform:rotate(-1.2deg);margin:-22px -10px 0;position:relative;z-index:3}
-.track{display:flex;width:max-content;animation:slide 38s linear infinite}
-.track span{font:600 clamp(20px,2.4vw,28px)/1 var(--serif);font-style:italic;padding:18px 0;white-space:nowrap}
-.track span::after{content:"✦";font-style:normal;margin:0 28px;font-size:.7em;vertical-align:middle}
-@keyframes slide{to{transform:translateX(-50%)}}
-
 /* ---------- roles ---------- */
 .roles{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,440px),1fr));gap:20px}
 .role{background:var(--paper);border:1px solid var(--line);border-radius:22px;padding:28px 28px 30px;position:relative;transition:transform .25s,box-shadow .25s}
@@ -227,13 +220,6 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px}
     </div>
   </div>
 </header>
-
-<div class="marquee" aria-hidden="true">
-  <div class="track">
-    <span>Technology risk &amp; controls</span><span>Governance, risk &amp; compliance</span><span>Operational resilience</span><span>Information security</span><span>Change &amp; release</span><span>Production support</span><span>Data protection &amp; privacy</span>
-    <span>Technology risk &amp; controls</span><span>Governance, risk &amp; compliance</span><span>Operational resilience</span><span>Information security</span><span>Change &amp; release</span><span>Production support</span><span>Data protection &amp; privacy</span>
-  </div>
-</div>
 
 <section class="band" id="fit" aria-labelledby="fit-h">
   <div class="wrap">
