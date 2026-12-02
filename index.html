@@ -5,6 +5,14 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Bernice Esiemot — Portfolio</title>
 <meta name="description" content="Bernice Esiemot: engineer moving into technology risk and controls, information security governance, change and release, and data protection. Glasgow and Edinburgh.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://brnce.github.io/portfolio/">
+<meta property="og:title" content="Bernice Esiemot — Engineer moving into technology risk">
+<meta property="og:description" content="Three and a half years at JPMorgan Chase delivering security fixes, access controls, upgrades and releases. Now looking for technology risk, information security, change and release, and data protection analyst roles in Glasgow and Edinburgh.">
+<meta property="og:image" content="https://brnce.github.io/portfolio/img/profile.jpg">
+<meta property="og:image:alt" content="Portrait of Bernice Esiemot smiling">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23474329'/%3E%3Ctext x='32' y='46' text-anchor='middle' font-family='Impact,Arial Narrow,sans-serif' font-size='40' fill='%23FC75B4'%3EB%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Caveat:wght@600&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&display=swap" rel="stylesheet">
@@ -97,7 +105,7 @@ h2{font-size:clamp(64px,11vw,150px);margin-bottom:28px}
 .job ul{margin:0;padding:0;list-style:none;display:grid;gap:12px}
 .job li{position:relative;padding-left:28px}
 .job li::before{content:"";position:absolute;left:0;top:.68em;width:14px;height:3px;border-radius:2px;background:var(--pink)}
-.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;margin-top:56px}
+.stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;margin-top:56px}
 .stat b{display:block;font:400 clamp(72px,9vw,120px)/.85 var(--display)}
 .stat span{display:block;margin-top:8px;color:var(--mocha-soft);max-width:16em}
 
@@ -107,7 +115,9 @@ h2{font-size:clamp(64px,11vw,150px);margin-bottom:28px}
 .proj:hover{transform:translate(-4px,-4px);box-shadow:8px 8px 0 var(--pink)}
 .proj .from{font:400 18px/1 var(--display);letter-spacing:.08em;color:var(--mocha-soft);margin-bottom:20px;display:block}
 .proj h3{font-size:clamp(36px,3.8vw,50px);margin-bottom:14px}
-.proj p{margin:0 0 20px}
+.proj p{margin:0 0 16px}
+.proj .k{display:block;font:400 17px/1 var(--display);letter-spacing:.08em;color:var(--mocha-soft);margin-bottom:6px}
+.proj p:last-of-type{margin-bottom:22px}
 .tags{display:flex;flex-wrap:wrap;gap:8px;list-style:none;margin:0;padding:0}
 .tags li{font-size:13.5px;font-weight:700;padding:5px 12px;border-radius:999px;border:1.5px solid var(--mocha)}
 .tags li:first-child{background:var(--pink);border-color:var(--pink)}
@@ -203,6 +213,7 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;b
       <div class="cta">
         <a class="btn btn-pink" href="#contact">Let's talk <span aria-hidden="true">→</span></a>
         <a class="btn btn-line" href="#work">See my experience</a>
+        <a class="btn btn-line" href="Bernice-Esiemot-CV.pdf" download>Download CV</a>
       </div>
     </div>
     <div class="portrait">
@@ -210,7 +221,7 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;b
       <img src="img/profile.jpg" alt="Portrait of Bernice Esiemot smiling">
       <div class="badges">
         <span>3½ yrs at JPMorgan Chase</span>
-        <span>SAST fixes shipped</span>
+        <span>Security fixes in production</span>
       </div>
     </div>
   </div>
@@ -247,7 +258,7 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;b
       <li class="role rv">
         <span class="num" aria-hidden="true">04</span>
         <div><h3>Data protection &amp; privacy</h3><p class="aka">Data protection analyst · Privacy analyst</p></div>
-        <p class="why"><b>Why I fit:</b> I'm keen on GDPR and how personal data is handled, and I've worked on access controls for a bank's production data systems.</p>
+        <p class="why"><b>Why I fit:</b> I designed access controls for a bank's production database platform, deciding which roles kept or lost access. My nursing training gave me careful record-keeping and the habit of following procedure and escalating concerns rather than assuming.</p>
       </li>
     </ol>
     <p class="thread hand rv">I've built and released changes to a bank's production systems. Now I want to help keep them safe.</p>
@@ -265,15 +276,19 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;b
           <h3>Software Engineer II, Cassandra Engineering</h3>
           <p class="org"><b>JPMorgan Chase</b> · Glasgow</p>
         </div>
-        <ul>
-          <li>Built a kill-switch API, now live, that removed cluster admin maintenance permissions after a data centre outage. I weighed up the design options before choosing one.</li>
-          <li>Fixed security findings from static code scans (SAST), including injection risks where untrusted input reached database queries.</li>
-          <li>Delivered access-permission, monitoring and Cassandra upgrade changes through to production.</li>
-          <li>Tested a new Cassandra version end to end: the upgrade, rolling restarts, compatibility checks and stress testing against the previous release.</li>
-          <li>Researched a new repair approach (Unified Repair), presented it to senior engineers and gave a live demo to the team.</li>
-          <li>Ran releases across all lower environments on the release management rota, monitoring the system to make sure nothing broke.</li>
-          <li>Investigated platform issues from logs, and guided new SRE team members as they took over the weekly rota.</li>
+        <div>
+          <p class="lead">On the team running the firm's internal Cassandra platform, used by around 600 product teams.</p>
+          <ul>
+          <li>Designed and built a kill-switch API to revoke cluster admin maintenance permissions, after a data centre outage showed that maintenance activity could worsen damage to affected clusters. Defined which roles kept or lost access, and weighed up the design options before building it.</li>
+          <li>Owned remediation of security findings from static code scans (SAST), including an injection vulnerability where untrusted input reached database queries, working with engineering teams through testing and closure verification.</li>
+          <li>Delivered platform changes (access permissions, monitoring improvements and Cassandra version upgrades) from planning and testing through approval and production deployment.</li>
+          <li>Validated a new Cassandra 5.0.x release in the engineering environment: the upgrade, rolling restarts, compatibility checks and stress testing against the previous 5.0.6 release.</li>
+          <li>Researched Cassandra's new built-in automated repair (Unified Repair) as a replacement for the third-party Reaper tool, presented the findings to senior engineers, gave a live demo to the wider team and wrote handover documentation for the migration.</li>
+          <li>Served on the release management rota for lower environments, deploying releases across all pre-production environments and monitoring system health to catch and resolve issues before they reached production.</li>
+          <li>Investigated production and platform issues using monitoring tools and system logs, found root causes with colleagues and kept platform users updated on risks and progress.</li>
+          <li>Guided new SRE team members as they took over the weekly support rota.</li>
         </ul>
+        </div>
       </article>
       <article class="job rv">
         <div>
@@ -308,7 +323,6 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;b
     </div>
     <div class="stats rv">
       <div class="stat"><b>3½</b><span>years at JPMorgan Chase</span></div>
-      <div class="stat"><b>All</b><span>lower environments covered on the release rota</span></div>
       <div class="stat"><b>2</b><span>degrees: MSc and BSc</span></div>
     </div>
   </div>
@@ -316,32 +330,36 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;b
 
 <section class="band" id="projects" aria-labelledby="projects-h" style="padding-top:0">
   <div class="wrap">
-    <p class="label">Selected work</p>
+    <p class="label">Selected work, written up as risks</p>
     <h2 id="projects-h" class="rv">Projects</h2>
     <div class="projects">
       <article class="proj rv">
         <span class="from">JPMorgan Chase</span>
-        <h3>Unified Repair research</h3>
-        <p>Researched a new repair approach for Cassandra, presented it to senior engineers and gave a live demo to the team.</p>
-        <ul class="tags"><li>Research</li><li>Presenting</li><li>Live demo</li></ul>
+        <h3>Admin access kill-switch</h3>
+        <p><span class="k">The risk</span>A data centre outage showed that cluster admin maintenance activity could make the damage to affected clusters worse.</p>
+        <p><span class="k">What I did</span>Weighed up the design options, defined which roles kept or lost access, and built a kill-switch API to revoke those permissions. It is now live.</p>
+        <ul class="tags"><li>Access control</li><li>Resilience</li><li>Design</li></ul>
       </article>
       <article class="proj rv">
         <span class="from">JPMorgan Chase</span>
-        <h3>Cassandra version testing</h3>
-        <p>Tested a new Cassandra version end to end: the upgrade, rolling restarts, compatibility checks and stress testing against the previous release.</p>
+        <h3>Replacing a third-party repair tool</h3>
+        <p><span class="k">The risk</span>The third-party Reaper tool's filtering queries were driving tombstone-related failures on the Cassandra platform.</p>
+        <p><span class="k">What I did</span>Researched Cassandra's built-in Unified Repair as a replacement, presented the findings to senior engineers, demoed the planned web UI to the team and wrote the migration handover documentation.</p>
+        <ul class="tags"><li>Research</li><li>Third-party tools</li><li>Documentation</li></ul>
+      </article>
+      <article class="proj rv">
+        <span class="from">JPMorgan Chase</span>
+        <h3>Cassandra 5.0.x release validation</h3>
+        <p><span class="k">The risk</span>A new database version on a platform used by around 600 product teams could break compatibility or performance.</p>
+        <p><span class="k">What I did</span>Validated the release in the engineering environment: the upgrade, rolling restarts, compatibility checks and stress testing against the previous 5.0.6 release.</p>
         <ul class="tags"><li>Change</li><li>Testing</li><li>Upgrades</li></ul>
       </article>
       <article class="proj rv">
         <span class="from">JPMorgan Chase</span>
         <h3>Security scan remediation</h3>
-        <p>Fixed security findings from static code scans (SAST), including injection risks where untrusted input reached database queries.</p>
+        <p><span class="k">The risk</span>Static code scans (SAST) found an injection vulnerability, where untrusted input reached database queries.</p>
+        <p><span class="k">What I did</span>Owned the remediation, working with engineering teams to deliver fixes through testing and closure verification.</p>
         <ul class="tags"><li>Security</li><li>SAST</li><li>Remediation</li></ul>
-      </article>
-      <article class="proj rv">
-        <span class="from">Wiley Edge</span>
-        <h3>Library management system</h3>
-        <p>Built a microservice-based library management system, using source control, code review and testing.</p>
-        <ul class="tags"><li>Java</li><li>Spring Boot</li><li>REST APIs</li></ul>
       </article>
     </div>
   </div>
@@ -366,17 +384,17 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;b
       </div>
     </div>
     <div class="controls">
-      <div class="ctrl rv"><div class="ctrl-top"><span>CTRL-01</span><span class="ok">● Effective</span></div><h3>Change &amp; release</h3><p><b>Evidence:</b> Releases across all lower environments on the release management rota, with monitoring to make sure nothing broke. Changes delivered through to production.</p></div>
+      <div class="ctrl rv"><div class="ctrl-top"><span>CTRL-01</span><span class="ok">● Effective</span></div><h3>Change &amp; release</h3><p><b>Evidence:</b> Release management rota for lower environments, deploying across all pre-production environments and monitoring system health. Changes taken through testing and approval to production.</p></div>
       <div class="ctrl rv"><div class="ctrl-top"><span>CTRL-02</span><span class="ok">● Effective</span></div><h3>Security remediation</h3><p><b>Evidence:</b> Fixing static code scan (SAST) findings, including injection risks where untrusted input reached database queries.</p></div>
       <div class="ctrl rv"><div class="ctrl-top"><span>CTRL-03</span><span class="ok">● Effective</span></div><h3>Access &amp; controls</h3><p><b>Evidence:</b> Access-permission changes, and a live kill-switch API that removed cluster admin maintenance permissions after an outage.</p></div>
-      <div class="ctrl rv"><div class="ctrl-top"><span>CTRL-04</span><span class="ok">● Effective</span></div><h3>Testing &amp; upgrades</h3><p><b>Evidence:</b> Upgrade, rolling restart, compatibility and stress testing of a new Cassandra version.</p></div>
-      <div class="ctrl rv"><div class="ctrl-top"><span>CTRL-05</span><span class="ok">● Effective</span></div><h3>Investigation</h3><p><b>Evidence:</b> Investigating platform issues from logs, and supporting the team's weekly operations rota.</p></div>
+      <div class="ctrl rv"><div class="ctrl-top"><span>CTRL-04</span><span class="ok">● Effective</span></div><h3>Testing &amp; upgrades</h3><p><b>Evidence:</b> Upgrade, rolling restart, compatibility and stress testing of a new Cassandra 5.0.x release against 5.0.6.</p></div>
+      <div class="ctrl rv"><div class="ctrl-top"><span>CTRL-05</span><span class="ok">● Effective</span></div><h3>Investigation</h3><p><b>Evidence:</b> Root-cause investigation of production and platform issues using monitoring tools and system logs, keeping platform users updated on risks.</p></div>
       <div class="ctrl rv"><div class="ctrl-top"><span>CTRL-06</span><span class="ok">● Effective</span></div><h3>Communication</h3><p><b>Evidence:</b> Presenting research to senior engineers, live demos to the team, handover notes, and onboarding new team members.</p></div>
     </div>
     <div class="tools">
       <span class="label">Tools</span>
-      <span>Cassandra</span><span>Java</span><span>React</span><span>Spring Boot</span><span>Python</span>
-      <small>Java and React (team codebase) · Java and Spring Boot (Wiley Edge training) · Python (Code First Girls CFGdegree)</small>
+      <span>Cassandra</span><span>Java</span><span>React</span><span>Spring Boot</span><span>Python</span><span>SQL</span><span>REST APIs</span><span>CI/CD</span><span>Git &amp; GitHub</span><span>draw.io</span>
+      <small>Java and React (team codebase) · Java and Spring Boot (Wiley Edge training) · Python and SQL (Code First Girls CFGdegree)</small>
     </div>
   </div>
 </section>
@@ -387,7 +405,7 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;b
     <h2 id="edu-h" class="rv">Education</h2>
     <ul class="edu">
       <li class="rv"><span class="yr">2022</span><h3>MSc Software Development</h3><p>University of Strathclyde</p></li>
-      <li class="rv"><span class="yr">Dec 2022</span><h3>CFGdegree (Python)</h3><p>Code First Girls</p></li>
+      <li class="rv"><span class="yr">Nov 2022</span><h3>CFGdegree in Software Engineering</h3><p>Code First Girls</p></li>
       <li class="rv"><span class="yr">2021</span><h3>BSc Nursing Studies (Adult)</h3><p>Glasgow Caledonian University</p></li>
     </ul>
   </div>
@@ -400,6 +418,8 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;b
     <p class="intro rv">Hiring a technology risk, information security, change and release or data protection analyst in Glasgow or Edinburgh? I'd love to hear from you.</p>
     <div class="cta rv">
       <a class="btn btn-pink" href="https://www.linkedin.com/in/bernice-e-8a4974108" rel="noopener">Message me on LinkedIn <span aria-hidden="true">→</span></a>
+      <a class="btn btn-line" href="mailto:bessilee2@yahoo.com">Email me</a>
+      <a class="btn btn-line" href="Bernice-Esiemot-CV.pdf" download>Download CV (PDF)</a>
       <a class="btn btn-line" href="https://github.com/brnce" rel="noopener">GitHub</a>
     </div>
   </div>
